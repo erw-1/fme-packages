@@ -4,7 +4,7 @@ My contributions to [FME Hub](https://hub.safe.com/).
 
 ## Custom transformers
 
-### [AttributeNameNormalizer 2.0](AttributeNameNormalizer/README.md)
+### <img src=".github/assets/AttributeNameNormalizer_icon.png" width="48" alt="" align="middle"> [AttributeNameNormalizer 2.0](AttributeNameNormalizer/README.md)
 
 Rename all your attributes in one go, or just the ones you pick.<br>
 `AlbumTitle / Année` → `album_title_annee`, `albumTitleAnnee`, `AlbumTitleAnnee`... up to you!
@@ -16,7 +16,7 @@ Rename all your attributes in one go, or just the ones you pick.<br>
   <summary><b>See the settings</b></summary>
 
   <p align="center">
-    <img src="_assets/AttributeNameNormalizer.png" width="416" alt="AttributeNameNormalizer settings in FME Workbench with all sections expanded">
+    <img src=".github/assets/AttributeNameNormalizer.png" width="416" alt="AttributeNameNormalizer settings in FME Workbench with all sections expanded">
   </p>
 </details>
 

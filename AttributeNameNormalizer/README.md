@@ -1,4 +1,4 @@
-# AttributeNameNormalizer 2.0
+# <img src="../.github/assets/AttributeNameNormalizer_icon.png" width="64" alt="" align="middle"> AttributeNameNormalizer 2.0
 
 **AttributeNameNormalizer** lets you rename a whole bunch of attributes at once.<br>
 Handy if you've ever had to rename 50 columns in a CSV just to get rid of spaces and accents.
@@ -49,7 +49,7 @@ Drop the .fmx in your FME Transformers folder (`Documents\FME\Transformers` on W
 [Here's what you should get with the defaults](examples/expected.csv).
 
 <p align="center">
-  <img src="../_assets/AttributeNameNormalizer.png" width="416" alt="AttributeNameNormalizer in FME Workbench with Rename Attributes, All Attributes and the default naming settings selected">
+  <img src="../.github/assets/AttributeNameNormalizer.png" width="416" alt="AttributeNameNormalizer in FME Workbench with Rename Attributes, All Attributes and the default naming settings selected">
 </p>
 
 > Already using v1? It's still in the .fmx. Pick version 2 for the new options. If you have an embedded copy, add a new instance to try it out.
