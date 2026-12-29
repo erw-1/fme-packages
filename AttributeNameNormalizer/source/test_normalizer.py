@@ -43,18 +43,25 @@ class Names(unittest.TestCase):
             (dict(SEPARATOR="X"), "anneeXdeXsortie"),
             (dict(ACCENTS="No"), "année_de_sortie"),
             (dict(SPECIAL="Keep"), "annee_de_sortie!"),
-            (dict(CASE="Keep"), "Annee_de_Sortie"),
             (dict(CASE="Uppercase"), "ANNEE_DE_SORTIE")]:
             with self.subTest(options=options):
                 self.assertEqual(Rules(**options).normalize(" Année  de Sortie! "), expected)
 
-    def test_presets(self):
-        for style, expected in [
-            ("Custom", "albumtitle_annee"), ("snake_case", "album_title_annee"),
-            ("camelCase", "albumTitleAnnee"), ("PascalCase", "AlbumTitleAnnee")]:
-            self.assertEqual(Rules(STYLE=style).normalize("AlbumTitle / Année"), expected)
-        self.assertEqual(Rules(STYLE="snake_case").normalize("XMLFileID"), "xml_file_id")
-        self.assertEqual(Rules(STYLE="camelCase").normalize("foo 2 bar"), "foo2Bar")
+    def test_change_case(self):
+        for case, expected in [
+            ("Uppercase", "ALBUM_TITLE"), ("Lowercase", "album_title"),
+            ("Title", "Album_title"), ("FullTitle", "Album_Title")]:
+            with self.subTest(case=case):
+                self.assertEqual(Rules(CASE=case).normalize("  aLBUM tITLE  "), expected)
+        self.assertEqual(Rules(CASE="Title", SPACES="Keep").normalize("ÉTÉ EN VILLE"), "Ete en ville")
+        self.assertEqual(Rules(CASE="FullTitle", ACCENTS="No", SEPARATOR="-")
+                         .normalize("e\u0301te\u0301\ten VILLE"), "Été-En-Ville")
+        self.assertEqual(Rules(CASE="FullTitle", SPACES="Remove").normalize("album title"), "AlbumTitle")
+        self.assertEqual(Rules(CASE="FullTitle", SPECIAL="Replace", SYMBOL="/")
+                         .normalize("album:TITLE"), "Album/Title")
+        self.assertEqual(Rules(CASE="Title").normalize("AlbumTitle"), "Albumtitle")
+        with self.assertRaises(ValueError):
+            Rules(CASE="FullTitle").plan(["album title", "ALBUM TITLE"])
 
     def test_symbols(self):
         self.assertEqual(Rules(SPECIAL="Replace").normalize("Artist / Band"), "artist_band")
@@ -146,8 +153,16 @@ class Package(unittest.TestCase):
         form = json.loads(base64.b64decode(re.search('FORM="([^"]+)', text)[1]))
         fields = {p["name"]: p for g in form["parameters"] for p in g["parameters"]}
         self.assertEqual(fields.keys(), DEFAULTS.keys())
-        for key in ("FIELDS", "REPORT", "SPACES", "CASE", "SEPARATOR", "SYMBOL", "SPECIAL", "TRIM", "COLLAPSE"):
+        self.assertNotIn("STYLE", json.dumps(form))
+        choices = fields["CASE"]["choiceSettings"]["choices"]
+        self.assertEqual([(o["display"], o["value"]) for o in choices], [
+            ("UPPERCASE", "Uppercase"), ("lowercase", "Lowercase"),
+            ("Title case", "Title"), ("Full Title Case", "FullTitle")])
+        for key in ("FIELDS", "REPORT", "SEPARATOR", "SYMBOL"):
             self.assertEqual(fields[key]["visibility"]["if"][0]["then"], "visibleDisabled")
+        for key, parent in (("SEPARATOR", "SPACES"), ("SYMBOL", "SPECIAL")):
+            condition = fields[key]["visibility"]["if"][0]
+            self.assertEqual(condition["$not"]["$equals"], {"parameter": parent, "value": "Replace"})
         for key, default in DEFAULTS.items():
             if isinstance(default, str):
                 self.assertEqual(fields[key]["defaultValue"], default)

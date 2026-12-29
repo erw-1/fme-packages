@@ -21,22 +21,22 @@ Handy if you've ever had to rename 50 columns in a CSV just to get rid of spaces
 
 - **`Preview Only`**: see the names side by side before renaming anything
 - **`Apply To`**: all attributes, just the ones you select or everything except those
-- **`Naming Style`**: split words in names like `albumTitle` and `XMLFileID` automatically
+- **`Change Case`**: pick UPPERCASE, lowercase, Title case or Full Title Case
 - **`Custom Replacements`**: add your own find / replace pairs
 - **`Limits and Conflicts`**: shorten names, deal with duplicates and add an underscore before a leading digit
 
 ### Same input, different settings
 
-| Naming Style | `AlbumTitle / Année` |
+| Change Case | `Album title` |
 | --- | --- |
-| Custom (defaults) | `albumtitle_annee` |
-| snake_case | `album_title_annee` |
-| camelCase | `albumTitleAnnee` |
-| PascalCase | `AlbumTitleAnnee` |
+| UPPERCASE | `ALBUM_TITLE` |
+| lowercase (default) | `album_title` |
+| Title case | `Album_title` |
+| Full Title Case | `Album_Title` |
 
 > [!TIP]
-> Want `TRACK-ID` from `Track ID`? Leave **Naming Style** on **Custom**, pick **Uppercase** and set **Replace Spaces With** to `-`.<br>
-> You can leave punctuation removal on. The dash gets added afterwards!
+> Want `TRACK-ID` from `Track ID`? Pick **UPPERCASE** and set **Replace Spaces With** to `-`.<br>
+> Want `TrackId`? Pick **Full Title Case** and set **Spaces and Tabs** to **Remove**.
 
 ## Try it
 
@@ -66,7 +66,7 @@ Use the original names, including spaces and accents. Indexed lists and names st
 <details>
   <summary><b>Replace slashes, ampersands and other weird characters</b></summary>
 
-With **Custom** selected, open **Punctuation and Separators**. Pick **Replace** to turn `Artist/Band` into `artist_band`. **Collapse Repeated Separators** turns `artist___band` into `artist_band` too.
+Open **Punctuation and Separators**. Pick **Replace** to turn `Artist/Band` into `artist_band`. **Collapse Repeated Separators** turns `artist___band` into `artist_band` too.
 
 For something more specific, open **Custom Replacements**.
 
@@ -76,8 +76,6 @@ For something more specific, open **Custom Replacements**.
 | `%` | `percent` |
 
 `Rock & Roll` becomes `rock_and_roll`. These are plain text replacements. They're case sensitive and run from top to bottom before everything else. Leave the second cell empty to remove a match.
-
-The presets take care of word breaks and case for you. You can still turn **Remove Accents** off.
 
 </details>
 
@@ -108,7 +106,9 @@ If the list already exists, remove it before asking for another one.
 <details>
   <summary><b>Why do I still see the old names in Workbench?</b></summary>
 
-The names change when you run the workspace. Check the cached features on **Output**. If your writer has a fixed schema, use an AttributeExposer to expose the new names. Set column types on the writer if you need a specific numeric width.
+Workbench can still show `Album title` as `<missing>` after it's been renamed to `album_title`. Check the cached feature on **Output** to see which attributes it actually has.
+
+Need the new names in a dropdown? Connect an AttributeExposer to **Output** and use **Import From Feature Cache**. This adds the new names to the list. The old ones may still show up.
 
 </details>
 

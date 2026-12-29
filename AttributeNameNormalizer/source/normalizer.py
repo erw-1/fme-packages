@@ -5,7 +5,7 @@ import unicodedata as ud
 
 DEFAULTS = dict(
     MODE="Rename", SCOPE="All", FIELDS=(), REPORT="No",
-    STYLE="Custom", CASE="Lowercase", TRIM="Yes", SPACES="Replace",
+    CASE="Lowercase", TRIM="Yes", SPACES="Replace",
     SEPARATOR="_", ACCENTS="Yes", SPECIAL="Remove", SYMBOL="_",
     COLLAPSE="Yes", PAIRS=(), DIGIT="No", LIMIT="0", DUPES="Reject",
 )
@@ -36,37 +36,6 @@ def letter(c):
     return c.isalnum() or ud.category(c).startswith("M")
 
 
-def words(text):
-    # Split albumID, XMLParser and punctuation without splitting a combining mark.
-    tokens, current = [], []
-    for i, c in enumerate(text):
-        if not letter(c):
-            if current:
-                tokens.append("".join(current))
-                current = []
-            continue
-        if current and c.isupper():
-            prev = current[-1]
-            if prev.islower() or prev.isdigit() or (
-                prev.isupper() and text[i + 1:i + 2].islower()
-            ):
-                tokens.append("".join(current))
-                current = []
-        current.append(c)
-    if current:
-        tokens.append("".join(current))
-    return tokens
-
-
-def styled(text, style):
-    tokens = words(text)
-    if style == "snake_case":
-        return "_".join(part.lower() for part in tokens)
-    if style == "camelCase" and tokens:
-        return tokens[0].lower() + "".join(part.capitalize() for part in tokens[1:])
-    return "".join(part.capitalize() for part in tokens)
-
-
 class Rules:
     def __init__(self, **options):
         c = self.c = {**DEFAULTS, **options}
@@ -84,12 +53,11 @@ class Rules:
             if not find:
                 raise ValueError("Enter text in the Find column or delete the empty row.")
         separators = {"_"}
-        if c["STYLE"] == "Custom":
-            for action, key in (("SPACES", "SEPARATOR"), ("SPECIAL", "SYMBOL")):
-                if c[action] == "Replace":
-                    if not c[key] or c[key] == "<Unused>":
-                        raise ValueError("Enter replacement text or choose Remove.")
-                    separators.add(c[key])
+        for action, key in (("SPACES", "SEPARATOR"), ("SPECIAL", "SYMBOL")):
+            if c[action] == "Replace":
+                if not c[key] or c[key] == "<Unused>":
+                    raise ValueError("Enter replacement text or choose Remove.")
+                separators.add(c[key])
         # Treat a multi-character separator as one unit. Do not collapse
         # repeated letters inside words when the user chooses a letter.
         self.repeat = []
@@ -98,16 +66,26 @@ class Rules:
                 self.repeat.append((sep, re.compile("(?:" + re.escape(sep) + "){2,}")))
         self.last = None
 
-    def custom(self, text):
+    def normalize(self, text):
         c = self.c
+        for find, replacement in c["PAIRS"]:
+            text = text.replace(find, replacement)
+        if c["ACCENTS"] == "Yes":
+            text = unaccent(text)
+        if c["TRIM"] == "Yes":
+            text = text.strip()
         if c["CASE"] == "Lowercase":
             text = text.lower()
         elif c["CASE"] == "Uppercase":
             text = text.upper()
+        elif c["CASE"] == "Title":
+            text = text.capitalize()
+        elif c["CASE"] == "FullTitle":
+            text = ud.normalize("NFC", text).title()
         if c["SPECIAL"] == "Remove":
             text = "".join(ch for ch in text if ch == "_" or ch.isspace() or letter(ch))
-        if c["TRIM"] == "Yes":
-            text = text.strip()
+            if c["TRIM"] == "Yes":
+                text = text.strip()
         if c["SPACES"] != "Keep" or c["SPECIAL"] == "Replace":
             # Make one pass so the second rule never rewrites the first
             # rule's replacement text.
@@ -130,18 +108,6 @@ class Rules:
         if c["COLLAPSE"] == "Yes":
             for sep, pattern in self.repeat:
                 text = pattern.sub(lambda _: sep, text)
-        return text
-
-    def normalize(self, text):
-        c = self.c
-        for find, replacement in c["PAIRS"]:
-            text = text.replace(find, replacement)
-        if c["ACCENTS"] == "Yes":
-            text = unaccent(text)
-        if c["STYLE"] == "Custom":
-            text = self.custom(text)
-        else:
-            text = styled(text, c["STYLE"])
         if c["DIGIT"] == "Yes" and text and text[0].isdigit():
             text = "_" + text
         return text[:self.limit] if self.limit else text
