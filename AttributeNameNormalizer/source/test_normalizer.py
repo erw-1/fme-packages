@@ -130,9 +130,16 @@ class Package(unittest.TestCase):
         labels = []
         for group in form["parameters"]:
             for field in group["parameters"]:
+                if field["name"] == "FIELDS":  # Covered by Apply To.
+                    continue
                 columns = field.get("columns", [field])
                 labels.append(" / ".join(c["prompt"].rstrip(":") for c in columns))
-        self.assertEqual([b.text for b in doc.findall("ul/li/b")], labels)
+        entries = doc.findall("ul/li/b")
+        self.assertEqual([b.text for b in entries], labels)
+        self.assertNotIn("Transformer Name", usage)
+        self.assertIn("All Attributes, Selected Attributes or All Except Selected.", usage)
+        for entry in entries:
+            self.assertTrue((entry.tail or "").startswith(": "), entry.text)
 
     def test_form_and_source(self):
         text = FMX.read_text(encoding="utf-8")

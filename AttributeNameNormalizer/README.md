@@ -19,11 +19,11 @@ Handy if you've ever had to rename 50 columns in a CSV just to get rid of spaces
 
 ## Core features
 
-- **`Preview Only`** - see the names side by side before renaming anything
-- **`Apply To`** - all attributes, just the ones you select or everything except those
-- **`Naming Style`** - split words in names like `albumTitle` and `XMLFileID` automatically
-- **`Custom Replacements`** - add your own find / replace pairs
-- **`Limits and Conflicts`** - shorten names, deal with duplicates and add an underscore before a leading digit
+- **`Preview Only`**: see the names side by side before renaming anything
+- **`Apply To`**: all attributes, just the ones you select or everything except those
+- **`Naming Style`**: split words in names like `albumTitle` and `XMLFileID` automatically
+- **`Custom Replacements`**: add your own find / replace pairs
+- **`Limits and Conflicts`**: shorten names, deal with duplicates and add an underscore before a leading digit
 
 ### Same input, different settings
 

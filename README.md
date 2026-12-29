@@ -3,7 +3,7 @@
 <table><tr><td>
   
 ### <img src=".github/assets/AttributeNameNormalizer_icon.png" width="48" alt="" align="middle"> [AttributeNameNormalizer](https://hub.safe.com/publishers/erw-1/transformers/attributenamenormalizer)
-A Swiss Army Knife to normalize your attribute names.  
+A Swiss Army knife for normalizing attribute names (diacritics, whitespace, special characters, pair replacements, length limits, duplicate names and more).<br>
 `"AlbumTitle / Année"` → `"album_title_annee"`, `"albumTitleAnnee"`, `"AlbumTitleAnnee"`... and more, up to you!
 - [Download .fmx](https://github.com/erw-1/fme-packages/releases/download/dl/AttributeNameNormalizer.fmx)
 - [Examples and settings](AttributeNameNormalizer/README.md)
