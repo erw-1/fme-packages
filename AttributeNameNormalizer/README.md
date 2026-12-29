@@ -17,7 +17,7 @@ Handy if you've ever had to rename 50 columns in a CSV just to get rid of spaces
 
 > Only the names change. Zoë in the artist column stays Zoë.
 
-## New in 2.0
+## Core features
 
 - **`Preview Only`** - see the names side by side before renaming anything
 - **`Apply To`** - all attributes, just the ones you select or everything except those
@@ -51,8 +51,6 @@ Drop the .fmx in your FME Transformers folder (`Documents\FME\Transformers` on W
 <p align="center">
   <img src="../.github/assets/AttributeNameNormalizer.png" width="416" alt="AttributeNameNormalizer in FME Workbench with Rename Attributes, All Attributes and the default naming settings selected">
 </p>
-
-> Already using v1? It's still in the .fmx. Pick version 2 for the new options. If you have an embedded copy, add a new instance to try it out.
 
 ## A few things you can do
 
