@@ -4,7 +4,7 @@
   
 ### <img src=".github/assets/AttributeNameNormalizer_icon.png" width="48" alt="" align="middle"> [AttributeNameNormalizer](https://hub.safe.com/publishers/erw-1/transformers/attributenamenormalizer)
 A Swiss Army knife for normalizing attribute names (diacritics, whitespace, special characters, pair replacements, length limits, duplicate names and more).<br>
-`"Album title"` → `"album_title"`, `"ALBUM_TITLE"`, `"Album_title"` or `"Album_Title"`... up to you!
+`"Album title / année"` → `"album_title_annee"`, `"ALBUM_TITLE_ANNEE"`, `"Album_title_annee"` or `"Album_Title_Annee"`... up to you!
 - [Download .fmx](https://github.com/erw-1/fme-packages/releases/download/dl/AttributeNameNormalizer.fmx)
 - [Examples and settings](AttributeNameNormalizer/README.md)
 - [Test workspace](AttributeNameNormalizer/tests/AttributeNameNormalizer_Test.fmw)
