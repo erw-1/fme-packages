@@ -125,6 +125,16 @@ class Names(unittest.TestCase):
 
 
 class Package(unittest.TestCase):
+    def test_description(self):
+        text = FMX.read_text(encoding="utf-8")
+        description = html.unescape(re.search(r'^#!   DESCRIPTION="(.*)"$', text, re.M)[1])
+        # Without a final newline, Workbench splits a single line at each comma.
+        self.assertTrue(description.endswith("\n"))
+        sentence = description.rstrip("\n")
+        self.assertNotIn("\n", sentence)
+        self.assertIn("diacritics, whitespace,", sentence)
+        self.assertIn("\n# " + sentence + "\n# \n# TRANSFORMER_END", text)
+
     def test_usage_matches_dialog(self):
         text = FMX.read_text(encoding="utf-8")
         form = json.loads(base64.b64decode(re.search('FORM="([^"]+)', text)[1]))
