@@ -8,7 +8,7 @@ jobs:
   attribute-names:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           persist-credentials: false
       - name: Check examples, rules and embedded source
@@ -19,4 +19,11 @@ jobs:
           then
             echo "Remove local paths from the FME files before sharing."
             exit 1
+          else
+            # Only exit code 1 means the scan completed with no matches.
+            status=$?
+            if [ "$status" -ne 1 ]; then
+              echo "The local path scan could not run."
+              exit "$status"
+            fi
           fi
