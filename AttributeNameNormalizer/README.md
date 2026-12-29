@@ -48,6 +48,10 @@ Drop the .fmx in your FME Transformers folder (`Documents\FME\Transformers` on W
 
 [Here's what you should get with the defaults](examples/expected.csv).
 
+<p align="center">
+  <img src="../_assets/AttributeNameNormalizer.png" width="416" alt="AttributeNameNormalizer in FME Workbench with Rename Attributes, All Attributes and the default naming settings selected">
+</p>
+
 > Already using v1? It's still in the .fmx. Pick version 2 for the new options. If you have an embedded copy, add a new instance to try it out.
 
 ## A few things you can do
