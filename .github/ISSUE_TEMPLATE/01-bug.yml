@@ -1,0 +1,36 @@
+name: AttributeNameNormalizer bug
+description: A name came out wrong, or something broke in Workbench.
+title: "[AttributeNameNormalizer] "
+labels: ["AttributeNameNormalizer", "bug"]
+body:
+  - type: input
+    id: version
+    attributes:
+      label: FME build, OS and transformer version
+      placeholder: FME Form 2026.3.1, Windows 11, v2
+    validations:
+      required: true
+  - type: textarea
+    id: names
+    attributes:
+      label: What did you get and what did you expect?
+      description: Use made-up names. Keep the quotes around anything with extra spaces.
+      placeholder: |
+        Input          "Artist/Band"
+        Expected       "artist_band"
+        Got            "artistband"
+      render: text
+    validations:
+      required: true
+  - type: textarea
+    id: settings
+    attributes:
+      label: How can I reproduce it?
+      description: Which settings did you change? If it happens with the defaults, just say so.
+    validations:
+      required: true
+  - type: textarea
+    id: message
+    attributes:
+      label: Did you get an error?
+      description: Paste the relevant message only. Remove paths, credentials and private data first.

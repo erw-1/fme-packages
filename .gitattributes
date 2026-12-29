@@ -1,0 +1,7 @@
+* text=auto
+*.py text eol=lf
+*.md text eol=lf
+*.yml text eol=lf
+*.fmx -text diff -whitespace
+*.fmw -text diff -whitespace
+*.csv -text whitespace=cr-at-eol

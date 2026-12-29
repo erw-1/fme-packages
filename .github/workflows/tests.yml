@@ -1,0 +1,22 @@
+name: Tests
+on: [push, pull_request]
+
+permissions:
+  contents: read
+
+jobs:
+  attribute-names:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Check examples, rules and embedded source
+        run: python3 AttributeNameNormalizer/source/test_normalizer.py
+      - name: Check for local paths in FME files
+        run: |
+          if git grep -nE '(^# +".*fme(\.exe)?" "|[[:alpha:]]:[\\/]Users[\\/]|/home/[^/]+/|/Users/[^/]+/|\\\\[^\\]+\\)' -- '*.fmw' '*.fmx' >/dev/null
+          then
+            echo "Remove local paths from the FME files before sharing."
+            exit 1
+          fi

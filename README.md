@@ -1,2 +1,19 @@
 # fme-packages
-My contributions to hub.safe.com
+
+My contributions to [FME Hub](https://hub.safe.com/).
+
+## Custom transformers
+
+### [AttributeNameNormalizer 2.0](AttributeNameNormalizer/README.md)
+
+Rename all your attributes in one go, or just the ones you pick.<br>
+`AlbumTitle / Année` → `album_title_annee`, `albumTitleAnnee`, `AlbumTitleAnnee`... up to you!
+
+> [!TIP]
+> Try **Preview Only** first if you want to see what the names will look like.
+
+[Download the .fmx](https://github.com/erw-1/fme-packages/raw/refs/heads/main/AttributeNameNormalizer/AttributeNameNormalizer.fmx) • [Examples and settings](AttributeNameNormalizer/README.md) • [Test workspace](AttributeNameNormalizer/tests/AttributeNameNormalizer_Test.fmw)
+
+## Support and dev stuff
+
+[Found a bug?](https://github.com/erw-1/fme-packages/issues/new?template=01-bug.yml) • [Request a feature](https://github.com/erw-1/fme-packages/issues/new?template=02-feature.yml) • [Contributing](CONTRIBUTING.md)

@@ -1,0 +1,330 @@
+#! <?xml version="1.0" encoding="UTF-8" ?>
+#! <WORKSPACE
+#!   AI_CONTEXT_ENABLED="Yes"
+#!   ARCGIS_COMPATIBILITY="ARCGIS_AUTO"
+#!   ATTR_TYPE_ENCODING="SDF"
+#!   BEGIN_PYTHON=""
+#!   BEGIN_TCL=""
+#!   CATEGORY=""
+#!   DESCRIPTION="Checks that the album title and track length keep their values when the column names change.&#10;"
+#!   DESTINATION="NONE"
+#!   DESTINATION_ROUTING_FILE=""
+#!   DOC_EXTENTS="2115.65 65"
+#!   DOC_TOP_LEFT="-115.626 -15"
+#!   ENABLE_DATA_CACHING="Yes"
+#!   ENABLE_FEATURE_COUNTING="Yes"
+#!   ENABLE_PERFORMANCE_PROFILING="No"
+#!   END_PYTHON=""
+#!   END_TCL=""
+#!   EXPLICIT_BOOKMARK_ORDER="false"
+#!   FME_BUILD_NUM="26656"
+#!   FME_BULK_MODE_THRESHOLD=""
+#!   FME_DOCUMENT_GUID="abf45735-62aa-4173-8c5e-65c5624599b6"
+#!   FME_DOCUMENT_PRIORGUID="672d8812-e4ba-49e8-a513-495f611ba0a9,9c89d63d-2db7-425a-8909-9f5738013b6c,fdd40835-21b5-403e-bcd1-385da5e0f240"
+#!   FME_GEOMETRY_HANDLING="Classic"
+#!   FME_IMPLICIT_CSMAP_REPROJECTION_MODE="Datum"
+#!   FME_NAMES_ENCODING="windows-1252"
+#!   FME_REPROJECTION_ENGINE="FME"
+#!   FME_SERVER_SERVICES=""
+#!   FME_STROKE_MAX_DEVIATION="0"
+#!   HISTORY=""
+#!   IGNORE_READER_FAILURE="No"
+#!   INCOMPLETE_CACHE_HANDLING="Stale"
+#!   LAST_SAVE_BUILD="0.1"
+#!   LAST_SAVE_DATE="2026-12-29T12:02:12"
+#!   LOG_FILE=""
+#!   LOG_MAX_RECORDED_FEATURES="200"
+#!   MARKDOWN_DESCRIPTION=""
+#!   MARKDOWN_USAGE=""
+#!   MAX_LOG_FEATURES="200"
+#!   MULTI_WRITER_DATASET_ORDER="BY_ID"
+#!   PASSWORD=""
+#!   PROMPT_FOR_PARAMS="Yes"
+#!   PYTHON_COMPATIBILITY="314"
+#!   PYTHON_SCRIPTS_ENABLED="Yes"
+#!   REDIRECT_TERMINATORS="NONE"
+#!   SAVE_ON_PROMPT_AND_RUN="Yes"
+#!   SHOW_ANNOTATIONS="true"
+#!   SHOW_INFO_NODES="true"
+#!   SOURCE="NONE"
+#!   SOURCE_ROUTING_FILE=""
+#!   STOP_AT_BREAKPOINTS="No"
+#!   TERMINATE_REJECTED="NO"
+#!   TITLE="AttributeNameNormalizer test"
+#!   USAGE=""
+#!   USE_MARKDOWN=""
+#!   VIEW_POSITION="-600.006 246.877"
+#!   WARN_INVALID_XFORM_PARAM="Yes"
+#!   WORKSPACE_VERSION="1"
+#!   ZOOM_SCALE="100"
+#! >
+#! <DATASETS>
+#! </DATASETS>
+#! <DATA_TYPES>
+#! </DATA_TYPES>
+#! <GEOM_TYPES>
+#! </GEOM_TYPES>
+#! <FEATURE_TYPES>
+#! </FEATURE_TYPES>
+#! <FMESERVER>
+#! </FMESERVER>
+#! <GLOBAL_PARAMETERS>
+#! </GLOBAL_PARAMETERS>
+#! <USER_PARAMETERS
+#!   FORM="eyJwYXJhbWV0ZXJzIjpbXX0="
+#! >
+#! <PARAMETER_INFO>
+#! </PARAMETER_INFO>
+#! </USER_PARAMETERS>
+#! <COMMENTS>
+#! </COMMENTS>
+#! <CONSTANTS>
+#! </CONSTANTS>
+#! <BOOKMARKS>
+#! </BOOKMARKS>
+#! <LOOPS>
+#! </LOOPS>
+#! <TRANSFORMERS>
+#! <TRANSFORMER
+#!   IDENTIFIER="2"
+#!   TYPE="PythonCaller"
+#!   VERSION="7"
+#!   POSITION="-115.62615626156261 50"
+#!   BOUNDING_RECT="-115.62615626156261 50 430 65"
+#!   ORDER="1"
+#!   PARMS_EDITED="true"
+#!   ENABLED="true"
+#!   LAST_PARM_EDIT="26656"
+#! >
+#!     <OUTPUT_FEAT NAME="OUTPUT"/>
+#!     <OUTPUT_FEAT NAME="&lt;Rejected&gt;"/>
+#!     <FEAT_COLLAPSED COLLAPSED="1"/>
+#!     <XFORM_ATTR ATTR_NAME="fme_rejection_code" IS_USER_CREATED="false" FEAT_INDEX="1" />
+#!     <XFORM_ATTR ATTR_NAME="fme_rejection_message" IS_USER_CREATED="false" FEAT_INDEX="1" />
+#!     <XFORM_PARM PARM_NAME="ADVANCED_GROUP" PARM_VALUE=""/>
+#!     <XFORM_PARM PARM_NAME="FEATURE_OUTPUT" PARM_VALUE="YES"/>
+#!     <XFORM_PARM PARM_NAME="GROUP_BY" PARM_VALUE="&lt;Unused&gt;"/>
+#!     <XFORM_PARM PARM_NAME="GROUP_BY_MODE" PARM_VALUE="&lt;Unused&gt;"/>
+#!     <XFORM_PARM PARM_NAME="GROUP_PROCESSING_GROUP" PARM_VALUE="NO"/>
+#!     <XFORM_PARM PARM_NAME="HIDE_ATTRIBUTES" PARM_VALUE=""/>
+#!     <XFORM_PARM PARM_NAME="INPUT_PORT_CONNECTED" PARM_VALUE="*"/>
+#!     <XFORM_PARM PARM_NAME="LIST_ATTRS" PARM_VALUE=""/>
+#!     <XFORM_PARM PARM_NAME="NEW_ATTRIBUTES" PARM_VALUE=""/>
+#!     <XFORM_PARM PARM_NAME="OUTPUT_ATTRIBUTES_GROUP" PARM_VALUE=""/>
+#!     <XFORM_PARM PARM_NAME="PARAMETERS_GROUP" PARM_VALUE=""/>
+#!     <XFORM_PARM PARM_NAME="PYTHONSOURCE" PARM_VALUE="import&lt;space&gt;fme&lt;lf&gt;class&lt;space&gt;FeatureProcessor&lt;openparen&gt;fme.BaseTransformer&lt;closeparen&gt;:&lt;lf&gt;&lt;space&gt;&lt;space&gt;&lt;space&gt;&lt;space&gt;def&lt;space&gt;input&lt;openparen&gt;self&lt;comma&gt;&lt;space&gt;feature&lt;closeparen&gt;:&lt;lf&gt;&lt;space&gt;&lt;space&gt;&lt;space&gt;&lt;space&gt;&lt;space&gt;&lt;space&gt;&lt;space&gt;&lt;space&gt;feature.setAttribute&lt;openparen&gt;&lt;quote&gt;&lt;space&gt;&lt;space&gt;Album&lt;space&gt;&lt;space&gt;title&lt;space&gt;&lt;quote&gt;&lt;comma&gt;&lt;space&gt;&lt;quote&gt;Caf&lt;u00e9&gt;&lt;quote&gt;&lt;closeparen&gt;&lt;lf&gt;&lt;space&gt;&lt;space&gt;&lt;space&gt;&lt;space&gt;&lt;space&gt;&lt;space&gt;&lt;space&gt;&lt;space&gt;feature.setAttribute&lt;openparen&gt;&lt;quote&gt;Dur&lt;u00e9&gt;e&lt;space&gt;&lt;openparen&gt;s&lt;closeparen&gt;&lt;quote&gt;&lt;comma&gt;&lt;space&gt;125&lt;closeparen&gt;&lt;lf&gt;&lt;space&gt;&lt;space&gt;&lt;space&gt;&lt;space&gt;&lt;space&gt;&lt;space&gt;&lt;space&gt;&lt;space&gt;self.pyoutput&lt;openparen&gt;feature&lt;closeparen&gt;&lt;lf&gt;"/>
+#!     <XFORM_PARM PARM_NAME="PYTHONSYMBOL" PARM_VALUE="FeatureProcessor"/>
+#!     <XFORM_PARM PARM_NAME="PYTHON_SCRIPT_GROUP" PARM_VALUE=""/>
+#!     <XFORM_PARM PARM_NAME="SHOW_ERROR_INDICATORS" PARM_VALUE="No"/>
+#!     <XFORM_PARM PARM_NAME="TRANSFORMER_GROUP" PARM_VALUE=""/>
+#!     <XFORM_PARM PARM_NAME="XFORMER_NAME" PARM_VALUE="CreateSample"/>
+#! </TRANSFORMER>
+#! <TRANSFORMER
+#!   IDENTIFIER="3"
+#!   TYPE="AttributeNameNormalizer"
+#!   VERSION="2"
+#!   POSITION="450 50"
+#!   BOUNDING_RECT="450 50 837.51287512875115 65"
+#!   ORDER="2"
+#!   PARMS_EDITED="true"
+#!   ENABLED="true"
+#!   LAST_PARM_EDIT="26656"
+#!   IS_LINKED_CUSTOM_TRANSFORMER="true"
+#! >
+#!     <OUTPUT_FEAT NAME="&lt;Rejected&gt;"/>
+#!     <FEAT_COLLAPSED COLLAPSED="0"/>
+#!     <XFORM_ATTR ATTR_NAME="fme_rejection_code" IS_USER_CREATED="false" FEAT_INDEX="0" />
+#!     <XFORM_ATTR ATTR_NAME="fme_rejection_message" IS_USER_CREATED="false" FEAT_INDEX="0" />
+#!     <OUTPUT_FEAT NAME="Output"/>
+#!     <XFORM_ATTR ATTR_NAME="_ann_mapping{}.original" IS_USER_CREATED="false" FEAT_INDEX="1" />
+#!     <XFORM_ATTR ATTR_NAME="_ann_mapping{}.normalized" IS_USER_CREATED="false" FEAT_INDEX="1" />
+#!     <XFORM_PARM PARM_NAME="ACCENTS" PARM_VALUE="Yes"/>
+#!     <XFORM_PARM PARM_NAME="ADV_GROUP" PARM_VALUE="FME_DISCLOSURE_CLOSED"/>
+#!     <XFORM_PARM PARM_NAME="ATTR_GROUP" PARM_VALUE=""/>
+#!     <XFORM_PARM PARM_NAME="CASE" PARM_VALUE="Lowercase"/>
+#!     <XFORM_PARM PARM_NAME="COLLAPSE" PARM_VALUE="Yes"/>
+#!     <XFORM_PARM PARM_NAME="DIGIT" PARM_VALUE="No"/>
+#!     <XFORM_PARM PARM_NAME="DUPES" PARM_VALUE="Reject"/>
+#!     <XFORM_PARM PARM_NAME="FIELDS" PARM_VALUE="&lt;Unused&gt;"/>
+#!     <XFORM_PARM PARM_NAME="FORMAT_GROUP" PARM_VALUE=""/>
+#!     <XFORM_PARM PARM_NAME="LIMIT" PARM_VALUE="0"/>
+#!     <XFORM_PARM PARM_NAME="MODE" PARM_VALUE="Rename"/>
+#!     <XFORM_PARM PARM_NAME="PAIRS" PARM_VALUE=""/>
+#!     <XFORM_PARM PARM_NAME="REPORT" PARM_VALUE="No"/>
+#!     <XFORM_PARM PARM_NAME="RULES_GROUP" PARM_VALUE="FME_DISCLOSURE_CLOSED"/>
+#!     <XFORM_PARM PARM_NAME="SCOPE" PARM_VALUE="All"/>
+#!     <XFORM_PARM PARM_NAME="SEPARATOR" PARM_VALUE="_"/>
+#!     <XFORM_PARM PARM_NAME="SPACES" PARM_VALUE="Replace"/>
+#!     <XFORM_PARM PARM_NAME="SPECIAL" PARM_VALUE="Remove"/>
+#!     <XFORM_PARM PARM_NAME="STYLE" PARM_VALUE="Custom"/>
+#!     <XFORM_PARM PARM_NAME="SYMBOL" PARM_VALUE="&lt;Unused&gt;"/>
+#!     <XFORM_PARM PARM_NAME="SYMBOL_GROUP" PARM_VALUE="FME_DISCLOSURE_CLOSED"/>
+#!     <XFORM_PARM PARM_NAME="TRANSFORMER_GROUP" PARM_VALUE=""/>
+#!     <XFORM_PARM PARM_NAME="TRIM" PARM_VALUE="Yes"/>
+#!     <XFORM_PARM PARM_NAME="XFORMER_NAME" PARM_VALUE="AttributeNameNormalizer"/>
+#! </TRANSFORMER>
+#! <TRANSFORMER
+#!   IDENTIFIER="4"
+#!   TYPE="PythonCaller"
+#!   VERSION="7"
+#!   POSITION="1409.379593795938 50"
+#!   BOUNDING_RECT="1409.379593795938 50 590.64040640406392 65"
+#!   ORDER="3"
+#!   PARMS_EDITED="true"
+#!   ENABLED="true"
+#!   LAST_PARM_EDIT="26656"
+#! >
+#!     <OUTPUT_FEAT NAME="OUTPUT"/>
+#!     <XFORM_ATTR ATTR_NAME="_ann_mapping{}.original" IS_USER_CREATED="false" FEAT_INDEX="0" />
+#!     <XFORM_ATTR ATTR_NAME="_ann_mapping{}.normalized" IS_USER_CREATED="false" FEAT_INDEX="0" />
+#!     <OUTPUT_FEAT NAME="&lt;Rejected&gt;"/>
+#!     <FEAT_COLLAPSED COLLAPSED="1"/>
+#!     <XFORM_ATTR ATTR_NAME="_ann_mapping{}.original" IS_USER_CREATED="false" FEAT_INDEX="1" />
+#!     <XFORM_ATTR ATTR_NAME="_ann_mapping{}.normalized" IS_USER_CREATED="false" FEAT_INDEX="1" />
+#!     <XFORM_ATTR ATTR_NAME="fme_rejection_code" IS_USER_CREATED="false" FEAT_INDEX="1" />
+#!     <XFORM_ATTR ATTR_NAME="fme_rejection_message" IS_USER_CREATED="false" FEAT_INDEX="1" />
+#!     <XFORM_PARM PARM_NAME="ADVANCED_GROUP" PARM_VALUE=""/>
+#!     <XFORM_PARM PARM_NAME="FEATURE_OUTPUT" PARM_VALUE="YES"/>
+#!     <XFORM_PARM PARM_NAME="GROUP_BY" PARM_VALUE="&lt;Unused&gt;"/>
+#!     <XFORM_PARM PARM_NAME="GROUP_BY_MODE" PARM_VALUE="&lt;Unused&gt;"/>
+#!     <XFORM_PARM PARM_NAME="GROUP_PROCESSING_GROUP" PARM_VALUE="NO"/>
+#!     <XFORM_PARM PARM_NAME="HIDE_ATTRIBUTES" PARM_VALUE=""/>
+#!     <XFORM_PARM PARM_NAME="INPUT_PORT_CONNECTED" PARM_VALUE="CONNECTED"/>
+#!     <XFORM_PARM PARM_NAME="LIST_ATTRS" PARM_VALUE=""/>
+#!     <XFORM_PARM PARM_NAME="NEW_ATTRIBUTES" PARM_VALUE=""/>
+#!     <XFORM_PARM PARM_NAME="OUTPUT_ATTRIBUTES_GROUP" PARM_VALUE=""/>
+#!     <XFORM_PARM PARM_NAME="PARAMETERS_GROUP" PARM_VALUE=""/>
+#!     <XFORM_PARM PARM_NAME="PYTHONSOURCE" PARM_VALUE="import&lt;space&gt;fme&lt;lf&gt;class&lt;space&gt;FeatureProcessor&lt;openparen&gt;fme.BaseTransformer&lt;closeparen&gt;:&lt;lf&gt;&lt;space&gt;&lt;space&gt;&lt;space&gt;&lt;space&gt;def&lt;space&gt;__init__&lt;openparen&gt;self&lt;closeparen&gt;:&lt;lf&gt;&lt;space&gt;&lt;space&gt;&lt;space&gt;&lt;space&gt;&lt;space&gt;&lt;space&gt;&lt;space&gt;&lt;space&gt;super&lt;openparen&gt;&lt;closeparen&gt;.__init__&lt;openparen&gt;&lt;closeparen&gt;&lt;lf&gt;&lt;space&gt;&lt;space&gt;&lt;space&gt;&lt;space&gt;&lt;space&gt;&lt;space&gt;&lt;space&gt;&lt;space&gt;self.seen&lt;space&gt;=&lt;space&gt;0&lt;lf&gt;&lt;lf&gt;&lt;space&gt;&lt;space&gt;&lt;space&gt;&lt;space&gt;def&lt;space&gt;input&lt;openparen&gt;self&lt;comma&gt;&lt;space&gt;feature&lt;closeparen&gt;:&lt;lf&gt;&lt;space&gt;&lt;space&gt;&lt;space&gt;&lt;space&gt;&lt;space&gt;&lt;space&gt;&lt;space&gt;&lt;space&gt;if&lt;space&gt;feature.getAttribute&lt;openparen&gt;&lt;quote&gt;album_title&lt;quote&gt;&lt;closeparen&gt;&lt;space&gt;&lt;u0021&gt;=&lt;space&gt;&lt;quote&gt;Caf&lt;u00e9&gt;&lt;quote&gt;&lt;space&gt;or&lt;space&gt;feature.getAttribute&lt;openparen&gt;&lt;quote&gt;duree_s&lt;quote&gt;&lt;closeparen&gt;&lt;space&gt;&lt;u0021&gt;=&lt;space&gt;125:&lt;lf&gt;&lt;space&gt;&lt;space&gt;&lt;space&gt;&lt;space&gt;&lt;space&gt;&lt;space&gt;&lt;space&gt;&lt;space&gt;&lt;space&gt;&lt;space&gt;&lt;space&gt;&lt;space&gt;raise&lt;space&gt;RuntimeError&lt;openparen&gt;&lt;quote&gt;Incorrect&lt;space&gt;field&lt;space&gt;names&lt;space&gt;or&lt;space&gt;values&lt;quote&gt;&lt;closeparen&gt;&lt;lf&gt;&lt;space&gt;&lt;space&gt;&lt;space&gt;&lt;space&gt;&lt;space&gt;&lt;space&gt;&lt;space&gt;&lt;space&gt;if&lt;space&gt;not&lt;space&gt;feature.isAttributeMissing&lt;openparen&gt;&lt;quote&gt;Dur&lt;u00e9&gt;e&lt;space&gt;&lt;openparen&gt;s&lt;closeparen&gt;&lt;quote&gt;&lt;closeparen&gt;&lt;space&gt;or&lt;space&gt;not&lt;space&gt;feature.isAttributeMissing&lt;openparen&gt;&lt;quote&gt;&lt;space&gt;&lt;space&gt;Album&lt;space&gt;&lt;space&gt;title&lt;space&gt;&lt;quote&gt;&lt;closeparen&gt;:&lt;lf&gt;&lt;space&gt;&lt;space&gt;&lt;space&gt;&lt;space&gt;&lt;space&gt;&lt;space&gt;&lt;space&gt;&lt;space&gt;&lt;space&gt;&lt;space&gt;&lt;space&gt;&lt;space&gt;raise&lt;space&gt;RuntimeError&lt;openparen&gt;&lt;quote&gt;Old&lt;space&gt;fields&lt;space&gt;are&lt;space&gt;still&lt;space&gt;present&lt;quote&gt;&lt;closeparen&gt;&lt;lf&gt;&lt;space&gt;&lt;space&gt;&lt;space&gt;&lt;space&gt;&lt;space&gt;&lt;space&gt;&lt;space&gt;&lt;space&gt;self.seen&lt;space&gt;&lt;u002b&gt;=&lt;space&gt;1&lt;lf&gt;&lt;space&gt;&lt;space&gt;&lt;space&gt;&lt;space&gt;&lt;space&gt;&lt;space&gt;&lt;space&gt;&lt;space&gt;self.pyoutput&lt;openparen&gt;feature&lt;closeparen&gt;&lt;lf&gt;&lt;lf&gt;&lt;space&gt;&lt;space&gt;&lt;space&gt;&lt;space&gt;def&lt;space&gt;close&lt;openparen&gt;self&lt;closeparen&gt;:&lt;lf&gt;&lt;space&gt;&lt;space&gt;&lt;space&gt;&lt;space&gt;&lt;space&gt;&lt;space&gt;&lt;space&gt;&lt;space&gt;if&lt;space&gt;self.seen&lt;space&gt;&lt;u0021&gt;=&lt;space&gt;1:&lt;lf&gt;&lt;space&gt;&lt;space&gt;&lt;space&gt;&lt;space&gt;&lt;space&gt;&lt;space&gt;&lt;space&gt;&lt;space&gt;&lt;space&gt;&lt;space&gt;&lt;space&gt;&lt;space&gt;raise&lt;space&gt;RuntimeError&lt;openparen&gt;&lt;quote&gt;Expected&lt;space&gt;one&lt;space&gt;normalized&lt;space&gt;feature&lt;quote&gt;&lt;closeparen&gt;&lt;lf&gt;"/>
+#!     <XFORM_PARM PARM_NAME="PYTHONSYMBOL" PARM_VALUE="FeatureProcessor"/>
+#!     <XFORM_PARM PARM_NAME="PYTHON_SCRIPT_GROUP" PARM_VALUE=""/>
+#!     <XFORM_PARM PARM_NAME="SHOW_ERROR_INDICATORS" PARM_VALUE="No"/>
+#!     <XFORM_PARM PARM_NAME="TRANSFORMER_GROUP" PARM_VALUE=""/>
+#!     <XFORM_PARM PARM_NAME="XFORMER_NAME" PARM_VALUE="CheckResult"/>
+#! </TRANSFORMER>
+#! </TRANSFORMERS>
+#! <FEAT_LINKS>
+#! <FEAT_LINK
+#!   IDENTIFIER="5"
+#!   SOURCE_NODE="2"
+#!   TARGET_NODE="3"
+#!   SOURCE_PORT_DESC="fo 0 OUTPUT"
+#!   TARGET_PORT_DESC="fi 0 Input"
+#!   ENABLED="true"
+#!   EXECUTION_IDX="0"
+#!   HIDDEN="false"
+#!   COLOUR="0.050980392156862744,0.050980392156862744,0.047058823529411764,1"
+#!   PEN_WIDTH="4"
+#!   PEN_STYLE="1"
+#!   LINK_STYLE_NAME="&lt;Default&gt;"
+#!   EXTRA_POINTS=""
+#! />
+#! <FEAT_LINK
+#!   IDENTIFIER="6"
+#!   SOURCE_NODE="3"
+#!   TARGET_NODE="4"
+#!   SOURCE_PORT_DESC="fo 1 Output"
+#!   TARGET_PORT_DESC="fi 0 "
+#!   ENABLED="true"
+#!   EXECUTION_IDX="0"
+#!   HIDDEN="false"
+#!   COLOUR="0.050980392156862744,0.050980392156862744,0.047058823529411764,1"
+#!   PEN_WIDTH="4"
+#!   PEN_STYLE="1"
+#!   LINK_STYLE_NAME="&lt;Default&gt;"
+#!   EXTRA_POINTS=""
+#! />
+#! </FEAT_LINKS>
+#! <BREAKPOINTS>
+#! </BREAKPOINTS>
+#! <ATTR_LINKS>
+#! </ATTR_LINKS>
+#! <SUBDOCUMENTS>
+#! </SUBDOCUMENTS>
+#! <LOOKUP_TABLES>
+#! </LOOKUP_TABLES>
+#! </WORKSPACE>
+
+FME_PYTHON_VERSION 314
+ARCGIS_COMPATIBILITY ARCGIS_AUTO
+#! START_HEADER
+#! START_WB_HEADER
+READER_TYPE MULTI_READER
+WRITER_TYPE MULTI_WRITER
+WRITER_KEYWORD MULTI_DEST
+MULTI_DEST_DATASET null
+#! END_WB_HEADER
+#! START_WB_HEADER
+#! END_WB_HEADER
+#! END_HEADER
+
+LOG_FILENAME "$(FME_MF_DIR)$(WORKSPACE_NAME).log"
+LOG_APPEND NO
+LOG_MAX_FEATURES 200
+LOG_MAX_RECORDED_FEATURES 200
+FME_REPROJECTION_ENGINE FME
+FME_IMPLICIT_CSMAP_REPROJECTION_MODE Datum
+FME_GEOMETRY_HANDLING Classic
+FME_STROKE_MAX_DEVIATION 0
+FME_NAMES_ENCODING windows-1252
+FME_BULK_MODE_THRESHOLD 
+LAST_SAVE_BUILD "0.1"
+MAPPING_FILE_ID AttributeNameNormalizer<space>test
+# -------------------------------------------------------------------------
+
+MULTI_READER_CONTINUE_ON_READER_FAILURE No
+
+# -------------------------------------------------------------------------
+
+MACRO FME_VIEWER_APP fmedatainspector
+DEFAULT_MACRO WB_CURRENT_CONTEXT
+# -------------------------------------------------------------------------
+FME_PYTHON_PATH "$(FME_MF_DIR)"
+FACTORY_DEF {*} CreationFactory    FACTORY_NAME { CreateSample_Creator }    OUTPUT { FEATURE_TYPE CreateSample_____CREATED______ }
+FACTORY_DEF {*} PythonFactory    FACTORY_NAME { CreateSample }    FLUSH_WHEN_GROUPS_CHANGE { <Unused> }    INPUT { FEATURE_TYPE CreateSample_____CREATED______ }    SYMBOL_NAME { FeatureProcessor }    SOURCE_CODE { import<space>fme<lf>class<space>FeatureProcessor<openparen>fme.BaseTransformer<closeparen>:<lf><space><space><space><space>def<space>input<openparen>self<comma><space>feature<closeparen>:<lf><space><space><space><space><space><space><space><space>feature.setAttribute<openparen><quote><space><space>Album<space><space>title<space><quote><comma><space><quote>Caf<u00e9><quote><closeparen><lf><space><space><space><space><space><space><space><space>feature.setAttribute<openparen><quote>Dur<u00e9>e<space><openparen>s<closeparen><quote><comma><space>125<closeparen><lf><space><space><space><space><space><space><space><space>self.pyoutput<openparen>feature<closeparen><lf> }    PY_OUTPUT_TAGS { PYOUTPUT <Rejected> }    CREATE_BULK_FEATURES { YES }    OUTPUT { PYOUTPUT FEATURE_TYPE CreateSample_OUTPUT         }    OUTPUT { <Rejected> FEATURE_TYPE CreateSample_<Rejected>         }
+FACTORY_DEF * TeeFactory   FACTORY_NAME "CreateSample <Rejected> Transformer Output Nuker"   INPUT FEATURE_TYPE CreateSample_<Rejected>
+FACTORY_DEF * BranchingFactory   FACTORY_NAME "CreateSample_OUTPUT Brancher -1 5"   INPUT FEATURE_TYPE CreateSample_OUTPUT   TARGET_FACTORY "$(WB_CURRENT_CONTEXT)_CREATOR_BRANCH_TARGET"   MAXIMUM_COUNT None   OUTPUT PASSED FEATURE_TYPE *
+# -------------------------------------------------------------------------
+FACTORY_DEF * TeeFactory   FACTORY_NAME "$(WB_CURRENT_CONTEXT)_CREATOR_BRANCH_TARGET"   INPUT FEATURE_TYPE *  OUTPUT FEATURE_TYPE *
+# -------------------------------------------------------------------------
+FACTORY_DEF * TeeFactory   FACTORY_NAME "AttributeNameNormalizer Input Input Collector"   INPUT FEATURE_TYPE CreateSample_OUTPUT   OUTPUT FEATURE_TYPE AttributeNameNormalizer_Input
+MACRO AttributeNameNormalizer_WORKSPACE_NAME AttributeNameNormalizer
+MACRO $(AttributeNameNormalizer_WORKSPACE_NAME)_TRANSFORMER_GROUP 
+MACRO $(AttributeNameNormalizer_WORKSPACE_NAME)_XFORMER_NAME AttributeNameNormalizer
+MACRO $(AttributeNameNormalizer_WORKSPACE_NAME)_ATTR_GROUP 
+MACRO $(AttributeNameNormalizer_WORKSPACE_NAME)_MODE Rename
+MACRO $(AttributeNameNormalizer_WORKSPACE_NAME)_SCOPE All
+MACRO $(AttributeNameNormalizer_WORKSPACE_NAME)_FIELDS <Unused>
+MACRO $(AttributeNameNormalizer_WORKSPACE_NAME)_REPORT No
+MACRO $(AttributeNameNormalizer_WORKSPACE_NAME)_FORMAT_GROUP 
+MACRO $(AttributeNameNormalizer_WORKSPACE_NAME)_STYLE Custom
+MACRO $(AttributeNameNormalizer_WORKSPACE_NAME)_CASE Lowercase
+MACRO $(AttributeNameNormalizer_WORKSPACE_NAME)_TRIM Yes
+MACRO $(AttributeNameNormalizer_WORKSPACE_NAME)_SPACES Replace
+MACRO $(AttributeNameNormalizer_WORKSPACE_NAME)_SEPARATOR _
+MACRO $(AttributeNameNormalizer_WORKSPACE_NAME)_ACCENTS Yes
+MACRO $(AttributeNameNormalizer_WORKSPACE_NAME)_SYMBOL_GROUP FME_DISCLOSURE_CLOSED
+MACRO $(AttributeNameNormalizer_WORKSPACE_NAME)_SPECIAL Remove
+MACRO $(AttributeNameNormalizer_WORKSPACE_NAME)_SYMBOL <Unused>
+MACRO $(AttributeNameNormalizer_WORKSPACE_NAME)_COLLAPSE Yes
+MACRO $(AttributeNameNormalizer_WORKSPACE_NAME)_RULES_GROUP FME_DISCLOSURE_CLOSED
+MACRO $(AttributeNameNormalizer_WORKSPACE_NAME)_PAIRS 
+MACRO $(AttributeNameNormalizer_WORKSPACE_NAME)_ADV_GROUP FME_DISCLOSURE_CLOSED
+MACRO $(AttributeNameNormalizer_WORKSPACE_NAME)_DIGIT No
+MACRO $(AttributeNameNormalizer_WORKSPACE_NAME)_LIMIT 0
+MACRO $(AttributeNameNormalizer_WORKSPACE_NAME)_DUPES Reject
+INCLUDE_CUSTOM_TRANSFORMER_VER AttributeNameNormalizer:2
+FACTORY_DEF * TeeFactory   FACTORY_NAME "AttributeNameNormalizer <Rejected> Output Renamer/Nuker"   INPUT FEATURE_TYPE AttributeNameNormalizer_<Rejected>
+FACTORY_DEF * TeeFactory   FACTORY_NAME "AttributeNameNormalizer Output Output Renamer/Nuker"   INPUT FEATURE_TYPE AttributeNameNormalizer_Output   OUTPUT FEATURE_TYPE AttributeNameNormalizer_Output
+# -------------------------------------------------------------------------
+FME_PYTHON_PATH "$(FME_MF_DIR)"
+FACTORY_DEF {CONNECTED} CreationFactory    FACTORY_NAME { CheckResult_Creator }    OUTPUT { FEATURE_TYPE CheckResult_____CREATED______ }
+FACTORY_DEF {*} PythonFactory    FACTORY_NAME { CheckResult }    FLUSH_WHEN_GROUPS_CHANGE { <Unused> }    INPUT { FEATURE_TYPE CheckResult_____CREATED______ }    INPUT  FEATURE_TYPE AttributeNameNormalizer_Output    SYMBOL_NAME { FeatureProcessor }    SOURCE_CODE { import<space>fme<lf>class<space>FeatureProcessor<openparen>fme.BaseTransformer<closeparen>:<lf><space><space><space><space>def<space>__init__<openparen>self<closeparen>:<lf><space><space><space><space><space><space><space><space>super<openparen><closeparen>.__init__<openparen><closeparen><lf><space><space><space><space><space><space><space><space>self.seen<space>=<space>0<lf><lf><space><space><space><space>def<space>input<openparen>self<comma><space>feature<closeparen>:<lf><space><space><space><space><space><space><space><space>if<space>feature.getAttribute<openparen><quote>album_title<quote><closeparen><space><u0021>=<space><quote>Caf<u00e9><quote><space>or<space>feature.getAttribute<openparen><quote>duree_s<quote><closeparen><space><u0021>=<space>125:<lf><space><space><space><space><space><space><space><space><space><space><space><space>raise<space>RuntimeError<openparen><quote>Incorrect<space>field<space>names<space>or<space>values<quote><closeparen><lf><space><space><space><space><space><space><space><space>if<space>not<space>feature.isAttributeMissing<openparen><quote>Dur<u00e9>e<space><openparen>s<closeparen><quote><closeparen><space>or<space>not<space>feature.isAttributeMissing<openparen><quote><space><space>Album<space><space>title<space><quote><closeparen>:<lf><space><space><space><space><space><space><space><space><space><space><space><space>raise<space>RuntimeError<openparen><quote>Old<space>fields<space>are<space>still<space>present<quote><closeparen><lf><space><space><space><space><space><space><space><space>self.seen<space><u002b>=<space>1<lf><space><space><space><space><space><space><space><space>self.pyoutput<openparen>feature<closeparen><lf><lf><space><space><space><space>def<space>close<openparen>self<closeparen>:<lf><space><space><space><space><space><space><space><space>if<space>self.seen<space><u0021>=<space>1:<lf><space><space><space><space><space><space><space><space><space><space><space><space>raise<space>RuntimeError<openparen><quote>Expected<space>one<space>normalized<space>feature<quote><closeparen><lf> }    PY_OUTPUT_TAGS { PYOUTPUT <Rejected> }    CREATE_BULK_FEATURES { YES }    OUTPUT { PYOUTPUT FEATURE_TYPE CheckResult_OUTPUT         }    OUTPUT { <Rejected> FEATURE_TYPE CheckResult_<Rejected>         }
+FACTORY_DEF * TeeFactory   FACTORY_NAME "CheckResult OUTPUT Transformer Output Nuker"   INPUT FEATURE_TYPE CheckResult_OUTPUT
+FACTORY_DEF * TeeFactory   FACTORY_NAME "CheckResult <Rejected> Transformer Output Nuker"   INPUT FEATURE_TYPE CheckResult_<Rejected>
+# -------------------------------------------------------------------------
+
+FACTORY_DEF * RoutingFactory FACTORY_NAME "Destination Feature Type Routing Correlator"   COMMAND_PARM_EVALUATION SINGLE_PASS   INPUT FEATURE_TYPE *   FEATURE_TYPE_ATTRIBUTE __wb_out_feat_type__   OUTPUT ROUTED FEATURE_TYPE *    OUTPUT NOT_ROUTED FEATURE_TYPE __nuke_me__ @Tcl2("FME_StatMessage 818059 [FME_GetAttribute fme_template_feature_type] 818060 818061 fme_warn")
+# -------------------------------------------------------------------------
+
+FACTORY_DEF * TeeFactory   FACTORY_NAME "Final Output Nuker"   INPUT FEATURE_TYPE __nuke_me__
+

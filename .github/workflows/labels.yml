@@ -1,0 +1,26 @@
+name: Create transformer labels
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [".github/workflows/labels.yml"]
+
+permissions:
+  issues: write
+
+jobs:
+  labels:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Create missing labels
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          for label in AttributeNameNormalizer bug enhancement
+          do
+            if ! gh api "repos/$GH_REPO/labels/$label" --silent 2>/dev/null
+            then
+              gh label create "$label" --repo "$GH_REPO" --color 3869A6
+            fi
+          done

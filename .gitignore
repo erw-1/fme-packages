@@ -1,0 +1,42 @@
+# Workbench, logs, caches and backups
+*.log
+*.log.*
+*.recover
+*.ffs
+*.fsf
+*.fme_temp
+*.bak
+*.tmp
+*.lock
+*.fmw~
+*.fmx~
+wb-cache-*/
+.fme/
+*.fmeconnection
+*.fmeconnections
+
+# Local data and credentials
+.env
+.env.*
+!.env.example
+*.pem
+*.pfx
+*.key
+local/
+scratch/
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+.coverage
+
+# Editors, OS and local builds
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini
+dist/
+*.zip

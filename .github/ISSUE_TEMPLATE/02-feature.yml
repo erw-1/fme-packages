@@ -1,0 +1,23 @@
+name: AttributeNameNormalizer feature request
+description: Something you'd like the transformer to do.
+title: "[AttributeNameNormalizer] "
+labels: ["AttributeNameNormalizer", "enhancement"]
+body:
+  - type: textarea
+    id: idea
+    attributes:
+      label: What would you like to do?
+      description: If you're doing it with other transformers already, how?
+    validations:
+      required: true
+  - type: textarea
+    id: example
+    attributes:
+      label: A quick before / after
+      description: Made-up names are perfect. Include a tricky case if you've got one.
+      placeholder: |
+        Before    ArtistName
+        After     Artist Name
+      render: text
+    validations:
+      required: true
