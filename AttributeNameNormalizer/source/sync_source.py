@@ -1,4 +1,4 @@
-"""Copy the two source files into the v2 PythonCaller and its runtime definition."""
+"""Copy the two source files into the PythonCaller and its runtime definition."""
 import html
 from pathlib import Path
 import re
@@ -26,8 +26,8 @@ def main():
     compile(source, str(FMX), "exec")
     new = "".join(map(encode, source))
     text = FMX.read_bytes().decode("utf-8")
-    if text.split("# TRANSFORMER_BEGIN ", 1)[1].split(",")[:2] != ["AttributeNameNormalizer", "2"]:
-        raise ValueError("Expected version 2 first. Check the FMX before updating.")
+    if text.split("# TRANSFORMER_BEGIN ", 1)[1].split(",")[:2] != ["AttributeNameNormalizer", "1"]:
+        raise ValueError("Expected version 1. Check the FMX before updating.")
     xml = re.search('PARM_NAME="PYTHONSOURCE" PARM_VALUE="([^"]+)"', text)[1]
     old = html.unescape(xml)
     token = "SOURCE_CODE { " + old + " }"

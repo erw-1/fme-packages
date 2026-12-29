@@ -7,7 +7,7 @@ Found a name that breaks something? [Open an issue](https://github.com/erw-1/fme
 From `AttributeNameNormalizer/source` run `python test_normalizer.py`. This checks the rules, CSV examples and the code inside the .fmx. For the FME feature tests run `fme.exe python test_normalizer.py` from the same directory.
 
 - Edit `normalizer.py` for the rules and `caller.py` for the FME bits.
-- Run `python sync_source.py` to update the PythonCaller in version 2. Run the tests again.
+- Run `python sync_source.py` to update the PythonCaller in the .fmx. Run the tests again.
 - For changes to the dialog, use Workbench. Keep the parameter names in sync with `DEFAULTS`.
 - Install the .fmx and run [the test workspace](AttributeNameNormalizer/tests/AttributeNameNormalizer_Test.fmw). It makes its own data.
 

@@ -6,6 +6,7 @@ import unittest
 import base64
 import re
 import html
+import xml.etree.ElementTree as ET
 
 from normalizer import Rules, DEFAULTS
 
@@ -117,6 +118,22 @@ class Names(unittest.TestCase):
 
 
 class Package(unittest.TestCase):
+    def test_usage_matches_dialog(self):
+        text = FMX.read_text(encoding="utf-8")
+        form = json.loads(base64.b64decode(re.search('FORM="([^"]+)', text)[1]))
+        usage = html.unescape(re.search(r'^#!   USAGE="(.*)"$', text, re.M)[1])
+        doc = ET.fromstring("<root>" + usage + "</root>")
+        self.assertIn("Dur\u00e9e (s)", usage)
+        self.assertNotIn("\ufffd", usage)
+        self.assertEqual([heading.text for heading in doc.findall("h3")],
+                         [group["prompt"] for group in form["parameters"]])
+        labels = []
+        for group in form["parameters"]:
+            for field in group["parameters"]:
+                columns = field.get("columns", [field])
+                labels.append(" / ".join(c["prompt"].rstrip(":") for c in columns))
+        self.assertEqual([b.text for b in doc.findall("ul/li/b")], labels)
+
     def test_form_and_source(self):
         text = FMX.read_text(encoding="utf-8")
         form = json.loads(base64.b64decode(re.search('FORM="([^"]+)', text)[1]))

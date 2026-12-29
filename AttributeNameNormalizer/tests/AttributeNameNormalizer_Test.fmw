@@ -122,7 +122,7 @@
 #! <TRANSFORMER
 #!   IDENTIFIER="3"
 #!   TYPE="AttributeNameNormalizer"
-#!   VERSION="2"
+#!   VERSION="1"
 #!   POSITION="450 50"
 #!   BOUNDING_RECT="450 50 837.51287512875115 65"
 #!   ORDER="2"
@@ -312,7 +312,7 @@ MACRO $(AttributeNameNormalizer_WORKSPACE_NAME)_ADV_GROUP FME_DISCLOSURE_CLOSED
 MACRO $(AttributeNameNormalizer_WORKSPACE_NAME)_DIGIT No
 MACRO $(AttributeNameNormalizer_WORKSPACE_NAME)_LIMIT 0
 MACRO $(AttributeNameNormalizer_WORKSPACE_NAME)_DUPES Reject
-INCLUDE_CUSTOM_TRANSFORMER_VER AttributeNameNormalizer:2
+INCLUDE_CUSTOM_TRANSFORMER_VER AttributeNameNormalizer:1
 FACTORY_DEF * TeeFactory   FACTORY_NAME "AttributeNameNormalizer <Rejected> Output Renamer/Nuker"   INPUT FEATURE_TYPE AttributeNameNormalizer_<Rejected>
 FACTORY_DEF * TeeFactory   FACTORY_NAME "AttributeNameNormalizer Output Output Renamer/Nuker"   INPUT FEATURE_TYPE AttributeNameNormalizer_Output   OUTPUT FEATURE_TYPE AttributeNameNormalizer_Output
 # -------------------------------------------------------------------------

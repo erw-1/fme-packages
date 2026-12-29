@@ -7,7 +7,7 @@ body:
     id: version
     attributes:
       label: FME build, OS and transformer version
-      placeholder: FME Form 2026.3.1, Windows 11, v2
+      placeholder: FME Form 2026.3.1, Windows 11, v1
     validations:
       required: true
   - type: textarea

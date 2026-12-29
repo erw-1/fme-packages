@@ -1,6 +1,6 @@
 #! <?xml version="1.0" encoding="UTF-8" ?>
 #! <TRANSFORMER
-# TRANSFORMER_BEGIN AttributeNameNormalizer,2,Attributes,2ed8ac86-7edb-4c64-8f15-6876ab623fd6,"Linked by Default",No,NO_PARALLELISM,,No,26656,YES,No,314,No,,neither
+# TRANSFORMER_BEGIN AttributeNameNormalizer,1,Attributes,2ed8ac86-7edb-4c64-8f15-6876ab623fd6,"Linked by Default",No,NO_PARALLELISM,,No,26656,YES,No,314,No,,neither
 # Rename attributes in bulk. Remove accents, replace spaces and symbols, and switch between snake_case, camelCase and PascalCase.
 # TRANSFORMER_END
 #!   AI_CONTEXT_ENABLED="Yes"
@@ -16,7 +16,7 @@
 #!   FME_BUILD_NUM="26656"
 #!   FME_DOCUMENT_GUID="2ed8ac86-7edb-4c64-8f15-6876ab623fd6"
 #!   FME_DOCUMENT_PRIORGUID=""
-#!   FME_LINKED_TRANSFORMER_VERSION="2"
+#!   FME_LINKED_TRANSFORMER_VERSION="1"
 #!   FME_NAMES_ENCODING="windows-1252"
 #!   FME_PROCESS_COUNT="NO_PARALLELISM"
 #!   FME_PROCESS_GROUPS_ORDERED="No"
@@ -38,7 +38,7 @@
 #!   SHOW_ANNOTATIONS="true"
 #!   SHOW_INFO_NODES="true"
 #!   TITLE="AttributeNameNormalizer"
-#!   USAGE="&lt;p&gt;&lt;b&gt;Dur?e (s)&lt;/b&gt; ? &lt;b&gt;duree_s&lt;/b&gt; with the default settings.&lt;/p&gt;&lt;p&gt;Pick the attributes you want to rename or do them all in one go. Add your own find and replace rules, limit name length and add numbered suffixes to avoid duplicates.&lt;/p&gt;&lt;p&gt;Try &lt;b&gt;Preview Only&lt;/b&gt; to compare names before applying any changes.&lt;/p&gt;&lt;p&gt;&lt;a href=&quot;https://github.com/erw-1/fme-packages/blob/main/AttributeNameNormalizer/README.md&quot;&gt;Examples and settings on GitHub&lt;/a&gt;&lt;/p&gt;"
+#!   USAGE="&lt;p&gt;With the defaults, &lt;b&gt;Dur&#233;e (s)&lt;/b&gt; becomes &lt;b&gt;duree_s&lt;/b&gt;. Only the names change.&lt;/p&gt;&lt;p&gt;Try &lt;b&gt;Preview Only&lt;/b&gt; first to see the names side by side.&lt;/p&gt;&lt;p&gt;&lt;b&gt;Transformer Name&lt;/b&gt; - Give this copy a name in your workspace.&lt;/p&gt;&lt;h3&gt;Attributes&lt;/h3&gt;&lt;ul&gt;&lt;li&gt;&lt;b&gt;Mode&lt;/b&gt; - Rename Attributes or Preview Only.&lt;/li&gt;&lt;li&gt;&lt;b&gt;Apply To&lt;/b&gt; - All Attributes, Selected Attributes or All Except Selected.&lt;/li&gt;&lt;li&gt;&lt;b&gt;Selected Attributes&lt;/b&gt; - Pick the names to include or leave out.&lt;/li&gt;&lt;li&gt;&lt;b&gt;Create Name List&lt;/b&gt; - Keep a before / after list when renaming.&lt;/li&gt;&lt;/ul&gt;&lt;h3&gt;Naming&lt;/h3&gt;&lt;ul&gt;&lt;li&gt;&lt;b&gt;Naming Style&lt;/b&gt; - Custom, snake_case, camelCase or PascalCase.&lt;/li&gt;&lt;li&gt;&lt;b&gt;Change Case&lt;/b&gt; - Lowercase, Uppercase or Keep Original.&lt;/li&gt;&lt;li&gt;&lt;b&gt;Trim Leading and Trailing Spaces&lt;/b&gt; - Remove extra spaces at both ends.&lt;/li&gt;&lt;li&gt;&lt;b&gt;Spaces and Tabs&lt;/b&gt; - Replace, remove or keep them.&lt;/li&gt;&lt;li&gt;&lt;b&gt;Replace Spaces With&lt;/b&gt; - Use an underscore by default or pick your own separator.&lt;/li&gt;&lt;li&gt;&lt;b&gt;Remove Accents&lt;/b&gt; - Turn &#233; into e, &#246; into o, etc.&lt;/li&gt;&lt;/ul&gt;&lt;h3&gt;Punctuation and Separators&lt;/h3&gt;&lt;ul&gt;&lt;li&gt;&lt;b&gt;Punctuation and Symbols&lt;/b&gt; - Remove, replace or keep them.&lt;/li&gt;&lt;li&gt;&lt;b&gt;Replace Symbols With&lt;/b&gt; - Choose a separator, such as a dash.&lt;/li&gt;&lt;li&gt;&lt;b&gt;Collapse Repeated Separators&lt;/b&gt; - Turn track___id into track_id.&lt;/li&gt;&lt;/ul&gt;&lt;h3&gt;Custom Replacements (before formatting)&lt;/h3&gt;&lt;ul&gt;&lt;li&gt;&lt;b&gt;Find / Replace With&lt;/b&gt; - Add one rule per row. Leave Replace With empty to remove a match.&lt;/li&gt;&lt;/ul&gt;&lt;h3&gt;Limits and Conflicts&lt;/h3&gt;&lt;ul&gt;&lt;li&gt;&lt;b&gt;Add _ Before Leading Digits&lt;/b&gt; - Turn 2026 into _2026.&lt;/li&gt;&lt;li&gt;&lt;b&gt;Maximum Length (0 = Unlimited)&lt;/b&gt; - Limit the number of characters, including any suffix.&lt;/li&gt;&lt;li&gt;&lt;b&gt;Duplicate Names&lt;/b&gt; - Reject the feature or add a numeric suffix (track_id_2, track_id_3, etc.).&lt;/li&gt;&lt;/ul&gt;&lt;p&gt;&lt;a href=&quot;https://github.com/erw-1/fme-packages/blob/main/AttributeNameNormalizer/README.md&quot;&gt;Examples and technical details on GitHub&lt;/a&gt;&lt;/p&gt;"
 #!   USE_MARKDOWN="NO"
 #!   VIEW_POSITION="0 0"
 #!   WARN_INVALID_XFORM_PARAM="Yes"

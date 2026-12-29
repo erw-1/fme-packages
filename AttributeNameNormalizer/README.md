@@ -1,4 +1,4 @@
-# <img src="../.github/assets/AttributeNameNormalizer_icon.png" width="64" alt="" align="middle"> AttributeNameNormalizer 2.0
+# <img src="../.github/assets/AttributeNameNormalizer_icon.png" width="64" alt="" align="middle"> AttributeNameNormalizer 1.0
 
 **AttributeNameNormalizer** lets you rename a whole bunch of attributes at once.<br>
 Handy if you've ever had to rename 50 columns in a CSV just to get rid of spaces and accents.
@@ -115,7 +115,7 @@ The names change when you run the workspace. Check the cached features on **Outp
 <details>
   <summary><b>Compatibility, tests and source</b></summary>
 
-Tested with FME Form 2026.3.1 on Windows x64. No extra Python packages needed. Version 2 is linked by default, so keep the .fmx installed wherever you run the workspace.
+Tested with FME Form 2026.3.1 on Windows x64. No extra Python packages needed. The transformer is linked by default, so keep the .fmx installed wherever you run the workspace.
 
 The [test workspace](tests/AttributeNameNormalizer_Test.fmw) makes its own sample data.<br>
 [Name rules](source/normalizer.py) • [PythonCaller](source/caller.py) • [Tests](source/test_normalizer.py)
